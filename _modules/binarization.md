@@ -20,7 +20,7 @@ concept_map: >
     BI --- FG("Foreground pixels (true, 1, 255)")
 
 figure: /figures/binarization.png
-figure_legend: Image before and after applying a threshold of 73 gray values.
+figure_legend: Image before and after applying a threshold of 73 in gray values.
 
 multiactivities:
   - ["binarization/binarization_act1.md", [["ImageJ GUI", "binarization/binarization_act1_imagejgui.md"], ["ImageJ Macro", "binarization/binarization_act1_imagejmacro.ijm"], ["ImageJ Jython", "binarization/binarization_act1_jython.py"], ["skimage napari", "binarization/binarization_act1_skimage_napari.py", "python"],["Galaxy", "binarization/binarization_act1_galaxy.md"]]]

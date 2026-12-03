@@ -8,8 +8,8 @@ objectives:
   - "Apply automatic threshold to distinguish foreground and background pixels"
 
 motivation: |
-  The manual determination of a threshold value is tedious and subjective.
-  This is problematic as it reduces the reproducibility of the results and may preclude determining threshold values for many different images as the dataset becomes large. It is therefore important to know about reproducible mathematical approaches to automatically determine threshold values for image segmentation.
+  The manual determination of a threshold value is tedious and subjective. The choice of threshold can introduce a bias.
+  Choosing a threshold manually reduces the reproducibility of the results and may preclude determining threshold values for many different images as the dataset becomes large. It is therefore important to know about reproducible mathematical approaches to automatically determine threshold values for image segmentation.
 
 concept_map: >
   graph TD
@@ -47,3 +47,4 @@ external_links:
 - Most auto thresholding methods do two class clustering
 - If the histogram is bimodal, most automated methods will perform well
 - If the histogram has more than two peaks, automated methods could produce noisy results
+- Automatic methods choose thresholds according to different criteria. Their usefulness depends on the image and the objects you want to detect. Always inspect the resulting mask over the original image.

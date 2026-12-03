@@ -1,0 +1,23 @@
+{
+  "source": "image_data\\xy_8bit__nuclei_PLK1_control.tif",
+  "source_url": "https://github.com/NEUBIAS/training-resources/blob/master/image_data/xy_8bit__nuclei_PLK1_control.tif",
+  "source_sha256": "d78d64253af1aa1cfb41914fa7043e66ef6e72e19d864d916ccb4dcf65917f14",
+  "shape_yx": [
+    682,
+    682
+  ],
+  "dtype": "uint8",
+  "preprocessing": "none",
+  "display_limits": [
+    0,
+    255
+  ],
+  "mask_rule": "raw > threshold",
+  "skimage_version": "0.26.0",
+  "otsu_threshold": 36.0,
+  "li_threshold": 16.432188873669816,
+  "otsu_foreground_fraction": 0.20859598730661072,
+  "li_foreground_fraction": 0.24039180949596237,
+  "disagreement_fraction": 0.031795822189351654,
+  "ground_truth": "not provided"
+}
