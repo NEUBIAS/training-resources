@@ -62,7 +62,7 @@ Bioimage analysis software can be run either locally on your own computer or rem
 
 #### Package managers
 
-Package managers are software that can install libraries (packages) on your computer that are needed to develop and run bioimage analysis appllications. Prominent examples are [`maven`](https://maven.apache.org) for managing Java and `conda` for managing Python and other libraries; [`pip`](https://pypi.org/project/pip/) is a relatively old and well-known package manager, specific to Python; we have heard good things about [`uv`](https://github.com/astral-sh/uv) as a modern Python package manager. Generally, the landscape of Python package managers is evolving and hard to keep track of.
+Package managers are software that can install libraries (packages) on your computer that are needed to develop and run bioimage analysis applications. Prominent examples are [`maven`](https://maven.apache.org) for managing Java and `conda` for managing Python and other libraries; [`pip`](https://pypi.org/project/pip/) is a relatively old and well-known package manager, specific to Python; we have heard good things about [`uv`](https://github.com/astral-sh/uv) as a modern Python package manager. Generally, the landscape of Python package managers is evolving and hard to keep track of.
 
 ##### Conda
 
@@ -92,13 +92,13 @@ python -c "from urllib.request import urlretrieve; urlretrieve('https://raw.gith
 - `python=3.12 napari>=0.7.0`: We require specific versions of those packages, the versions of other packages that don't have the `=` will be chosen automatically by conda such that, hopefully, everything is compatible
 
 
-###### Extend the course environment
-
-1. Read [Extending an existing Conda environment](../support/extend_conda_environments.md) for dry runs, dependency conflicts, Conda versus pip, and reproducibility.
-2. Follow the [napari OME-Zarr hands-on activity](../support/napari_ome_zarr_activity.md). You’ll clone the course environment, preview the install, open a public OME-Zarr image, retest TIFF support, and practise rollback.
-
 
 **General notes:**
 
 - The specific software that is downloaded by an identical conda command will differ depending on your operating system and on your hardware (e.g. newer Mac computers have a different chip for which conda will need to download other packages than for older Mac)
   - As a consequence, unfortunately, the same conda command may produce a working environment on some computers while it may not work on others
+
+###### Extend the course environment
+
+1. Read [Extending an existing Conda environment](../support/extend_conda_environments.md) for dry runs, dependency conflicts, Conda versus pip, and reproducibility.
+2. Follow the [napari OME-Zarr hands-on activity](../support/napari_ome_zarr_activity.md). You’ll clone the course environment, preview the install, open a public OME-Zarr image, retest TIFF support, and practise rollback.
