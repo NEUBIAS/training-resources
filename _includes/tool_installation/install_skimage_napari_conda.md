@@ -1,8 +1,8 @@
 ### Installation
 
 #### Install a conda package manager
-We recommend the usage of [miniforge](https://conda-forge.org/download/) for licensing reasons. GUI based packege manage (like Anaconda) may not allow to install specific version as required here.
- 1. **OSX and linux**:  Start the termina. If in the terminal you do not see `(base)` left of the shell prompt you need to activate conda. Assuming you installed on your home directory under `miniforge3`
+We recommend the usage of [miniforge](https://conda-forge.org/download/) for licensing reasons. GUI based package manage (like Anaconda) may not allow to install specific version as required here.
+ 1. **OSX and linux**:  Start the terminal. If in the terminal you do not see `(base)` left of the shell prompt, you need to activate conda. Assuming you installed on your home directory under `miniforge3`, copy and paste the following:
 
 	```
 	source ~/miniforge3/bin/activate
