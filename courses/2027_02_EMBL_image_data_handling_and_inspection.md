@@ -64,7 +64,9 @@ Scientists that may use microscopy data in their research.
 
 1. [Image file formats](https://neubias.github.io/training-resources/image_file_formats/index.html)
     -
-
+    
+1. [OME-Zarr file format](https://neubias.github.io/training-resources/ome_zarr/index.html)
+    - Arif
 
 1. [Microscopy image formation](https://neubias.github.io/training-resources/image_formation_fluo_mic/index.html)
     -
