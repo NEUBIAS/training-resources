@@ -4,7 +4,7 @@
 
 For microscopy based scientific discovery it is critical to be able to quantitatively understand and inspect bioimaging data. This is important at many stages, ranging from looking at the data yourself and learning about scientific data handling practices.
 
-This course will teach this using Fiji.
+We will teach this course will teach this using Fiji.
 
 ## Target audience
 
@@ -18,7 +18,7 @@ Scientists that may use microscopy data in their research.
 
 ## Dates
 
-### EMBL/ALMF/Bioimage Analysis Service Team Microscopy Course 2026
+### EMBL/ALMF/Bioimage Analysis Service Team Microscopy Course 2027
 
 2027 February 04,05
 
