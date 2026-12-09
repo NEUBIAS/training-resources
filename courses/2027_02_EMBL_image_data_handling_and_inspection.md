@@ -1,4 +1,4 @@
-# Image data handling and inspection
+# Image data handling and inspection using Fiji
 
 ## Why take this course
 
@@ -32,10 +32,11 @@ Scientists that may use microscopy data in their research.
 
 ## Trainers
 
-- Arif Khan (EMBL Heidelberg)
-- Manuel Gunkel (EMBL Heidelberg)
-- Julian Hennies (EMBL Heidelberg)
-- Aliaksandr
+- Arif Khan
+- Manuel Gunkel
+- Julian Hennies
+- Aliaksandr Halavatyi
+- Vishwachi Tripathi
 
 
 
@@ -43,24 +44,34 @@ Scientists that may use microscopy data in their research.
 
 1. [Digital image basics](https://neubias.github.io/training-resources/pixels/index.html)
     - Arif
+
 1. [Image data types](https://neubias.github.io/training-resources/datatypes/index.html)
     -
+
 1. [Lookup tables](https://neubias.github.io/training-resources/lut/index.html)
     -
+
 1. [Spatial image calibration](https://neubias.github.io/training-resources/spatial_calibration/index.html)
     -
+
 1. [Multichannel images](https://neubias.github.io/training-resources/multichannel_images/index.html)
     -
+
 1. [Volume slicing](https://neubias.github.io/training-resources/volume_slicing/index.html)
     -
+
 1. [Image file formats](https://neubias.github.io/training-resources/image_file_formats/index.html)
     -
 
+
 1. [Microscopy image formation](https://neubias.github.io/training-resources/image_formation_fluo_mic/index.html)
     -
+
 1. [Projections](https://neubias.github.io/training-resources/projections/index.html)
     -
-1. Data management
+
+1. Image data management
+  - LabID? DMA? (Someone from Charles Team!!)
 
 ### Timing
 
