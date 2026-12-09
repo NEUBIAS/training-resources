@@ -37,6 +37,8 @@ Scientists that may use microscopy data in their research.
 - Julian Hennies
 - Aliaksandr Halavatyi
 - Vishwachi Tripathi
+- Charles Girardot
+- Nayeem Reza
 
 
 
@@ -70,8 +72,9 @@ Scientists that may use microscopy data in their research.
 1. [Projections](https://neubias.github.io/training-resources/projections/index.html)
     -
 
-1. Image data management
-  - LabID? DMA? (Someone from Charles Team!!)
+1. [Image data management](https://www.embl.org/groups/modis/data-management/)
+  - LabID, DMA
+    - Charles, Nayeem
 
 ### Timing
 
