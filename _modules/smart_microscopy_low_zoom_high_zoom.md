@@ -29,6 +29,8 @@ figure_legend: HeLa cells stably expressing GFP–tubulin and labelled with Hoec
 
 multiactivities:
   - ["smart_microscopy_low_zoom_high_zoom/act01.md", [["Automic Tools with Zeiss ZEN", "smart_microscopy_low_zoom_high_zoom/act01_automictools.md"], ["Zeiss ZEN Guided Acquisition", "smart_microscopy_low_zoom_high_zoom/act01_zen_blue_guided.md"], ["Nikon JOBS", "smart_microscopy_low_zoom_high_zoom/act01_nikon_jobs.md"]]]
+  - ["smart_microscopy_low_zoom_high_zoom/act02.md", [["Python Notebook / Google Colab", "smart_microscopy_low_zoom_high_zoom/act02_python_colab.md"]]]
+  
 
 assessment: >
 
