@@ -20,9 +20,9 @@ print(f'Axes order of image 1 = {img_obj1.dims.order}')
 print(f'Axes order of image 2 = {img_obj2.dims.order}')
 
 # %%
-# Inspect image data type and value range
-print(img1.dtype, img1.shape, img1.min(), img1.max())
-print(img2.dtype, img2.shape, img2.min(), img2.max())
+# Inspect image data type, shape and intensity range
+print(f'Image 1: Data type = {img1.dtype}, Shape = {img1.shape}, Min = {img1.min()}, Max = {img1.max()}')
+print(f'Image 2: Data type = {img2.dtype}, Shape = {img2.shape}, Min = {img2.min()}, Max = {img2.max()}')
 
 
 # %%
@@ -45,28 +45,40 @@ viewer.layers[1].colorbar.visible = True
 # %%
 # Show the histogram
 import matplotlib.pyplot as plt
-plt.hist(img1.flatten(), bins=np.arange(img1.max()+1), log=True);
-plt.hist(img2.flatten(), bins=np.arange(img2.max()+1), log=True);
+bins = np.arange(257) - 0.5
+plt.hist(img1.flatten(), bins=bins, log=True, histtype="step", label="image1");
+plt.hist(img2.flatten(), bins=bins, log=True, histtype="step", label="image2");
+plt.xlabel("Pixel intensity")
+plt.ylabel("Pixel count (log scale)")
+plt.legend()
+plt.show()
 
 # %%
-# Try manual thresholding
+# Try the same manual threshold for both images
 thr1 = 25
-thr2 = 75
+thr2 = 25
 
 manual_thresholded1 = img1>thr1
 manual_thresholded2 = img2>thr2
 
 viewer.add_labels(manual_thresholded1, name='manual_thresholded1', opacity = 0.4)
-viewer.add_labels(manual_thresholded2, name='manual_thresholded2', opacity = 0.4)
+viewer.add_labels(manual_thresholded2, name='manual_thresholded2', opacity = 0.4, visible=False)
 viewer.layers['manual_thresholded2'].new_colormap() # to get a new (different) colormap
-# Identify possible problems with this solution
+# Inspect each mask with its corresponding image layer.
+# Identify possible problems with this solution.
+
+# %%
+# Adjust the manual threshold for image 2 and inspect the result again
+thr2 = 75
+manual_thresholded2 = img2>thr2
+viewer.layers['manual_thresholded2'].data = manual_thresholded2
 
 # %% [markdown]
 # Explore auto-thresholding options on:
 # https://scikit-image.org/docs/stable/api/skimage.filters.html
 
 # %%
-# Obtain the thresholding values
+# Obtain the threshold values using the mean method
 from skimage.filters import threshold_mean
 
 thr1 = threshold_mean(img1)
@@ -78,17 +90,40 @@ print(f'Threshold for image 2 = {thr2}\n')
 mean_thresholded2 = img2>thr2
 
 # %%
-# Visualize auto-thresholded images
+# Visualise automatically thresholded images
+viewer.layers['manual_thresholded1'].visible = False
+viewer.layers['manual_thresholded2'].visible = False
 viewer.add_labels(mean_thresholded1, name='mean_thresholded1', opacity = 0.4)
-viewer.add_labels(mean_thresholded2, name='mean_thresholded2', opacity = 0.4)
+viewer.add_labels(mean_thresholded2, name='mean_thresholded2', opacity = 0.4, visible=False)
 
 # To get a new (different) colormap
 viewer.layers['mean_thresholded1'].new_colormap()
 viewer.layers['mean_thresholded2'].new_colormap()
 
 # %%
+# Obtain threshold values using Otsu's method
+from skimage.filters import threshold_otsu
+
+thr1 = threshold_otsu(img1)
+print(f'Threshold for image 1 = {thr1}\n')
+otsu_thresholded1 = img1>thr1
+
+thr2 = threshold_otsu(img2)
+print(f'Threshold for image 2 = {thr2}\n')
+otsu_thresholded2 = img2>thr2
+
+# %%
+# Visualise the Otsu masks
+viewer.layers['mean_thresholded1'].visible = False
+viewer.layers['mean_thresholded2'].visible = False
+viewer.add_labels(otsu_thresholded1, name='otsu_thresholded1', opacity = 0.4)
+viewer.add_labels(otsu_thresholded2, name='otsu_thresholded2', opacity = 0.4, visible=False)
+# Inspect one image and its corresponding mask at a time.
+
+# %%
 # Explore other thresholding options
-# Note that there exists a threshold_multiotsu function to handle cases with multi-peaks histograms
+# Multi-Otsu thresholding determines multiple thresholds to separate
+# image intensities into more than two classes.
 
 # %%
 # Close the viewer (CI test requires this)

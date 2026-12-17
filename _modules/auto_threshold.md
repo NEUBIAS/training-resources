@@ -6,18 +6,22 @@ prerequisites:
 objectives:
   - "Understand how an image histogram can be used to derive a threshold"
   - "Apply automatic threshold to distinguish foreground and background pixels"
+  - "Compare the results of different automatic thresholding methods"
+  - "Understand the difference between stack-wide and slice-wise thresholding of 3D images"
 
 motivation: |
-  The manual determination of a threshold value is tedious and subjective. The choice of threshold can introduce a bias.
-  Choosing a threshold manually reduces the reproducibility of the results and may preclude determining threshold values for many different images as the dataset becomes large. It is therefore important to know about reproducible mathematical approaches to automatically determine threshold values for image segmentation.
+  Manually determining a threshold value can be tedious and subjective, potentially introducing bias and reducing the reproducibility of segmentation results. Manual thresholding also becomes impractical when analysing large image datasets. Automatic thresholding methods use mathematical criteria to determine threshold values from image data. These methods can improve reproducibility and facilitate the processing of large datasets. However, the suitability of a thresholding method depends on the characteristics of the image and the objects of interest.
 
 concept_map: >
   graph TD
-    I("Image") --> H("Histogram")
-    H -- algorithm --> T("Threshold value")
+    I("Input image") --> H("Image histogram")
+    H -- Automatic thresholding algorithm --> T("Threshold value")
+    I --> A("Apply threshold")
+    T --> A
+    A --> B("Binary image")
 
 figure: /figures/auto_threshold.png
-figure_legend: Input images, histograms (Huang threshold - blue, Otsu threshold - orange),  binary images (Huang), binary images (Otsu).
+figure_legend: Comparison of the Huang and Otsu automatic thresholding methods. Input images, intensity histograms showing the Huang (blue) and Otsu (orange) thresholds, and the corresponding binary images.
 
 multiactivities:
   - ["auto_threshold/auto_threshold_act1.md", [["ImageJ GUI", "auto_threshold/auto_threshold_act1_imagejgui.md", "markdown"], ["skimage napari", "auto_threshold/auto_threshold_act1_skimage_napari.py", "python"],["Galaxy", "auto_threshold/auto_threshold_act1_galaxy.md"]]]
@@ -26,20 +30,24 @@ multiactivities:
 assessment: >
 
   ### True or False
-    - Using stack histogram yields only one threshold value for binarization when applying auto thresholding
-    - Auto thresholding gives better segmentation results than manual thresholding in the presence of noise
+    - A global single-threshold method applied to the histogram of an entire 3D image determines one threshold value for the entire volume.
+    - Automatic thresholding always produces better segmentation results than manual thresholding in the presence of noise.
+    - Different automatic thresholding methods can determine different threshold values for the same image.
+    - Automatically generated binary masks do not require visual inspection.
 
     > ## Solution
-    >   - **True**
-    >   - **False**
+    >   - **True.** The same threshold is applied to all voxels in the volume.
+    >   - **False.** Segmentation quality depends on the image characteristics and the thresholding method.
+    >   - **True.** Different methods use different mathematical criteria.
+    >   - **False.** Automatic thresholding does not guarantee accurate segmentation.
     {: .solution}
 
 learn_next:
   - "[Connected component labeling](../connected_components)"
 
 external_links:
-- Some common automatic thresholding methods can be studied here [Imagej.net Auto-threshold](https://imagej.net/plugins/auto-threshold)
-- Advanced material can be found in [Introduction to Bioimage Analysis by Pete Bankhead](https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html)
+- Overview of [automatic thresholding methods in ImageJ](https://imagej.net/plugins/auto-threshold)
+- "Further reading: [Introduction to Bioimage Analysis by Pete Bankhead - Thresholding](https://bioimagebook.github.io/chapters/2-processing/3-thresholding/thresholding.html)"
 
 ---
 
